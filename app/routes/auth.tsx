@@ -1,53 +1,50 @@
-import {usePuterStore} from "~/lib/puter";
-import {useEffect} from "react";
-import {useLocation, useNavigate} from "react-router";
 
-export const meta = () => ([
-    { title: 'Resumind | Auth' },
-    { name: 'description', content: 'Log into your account' },
-])
+import { Link } from "react-router";
 
-const Auth = () => {
-    const { isLoading, auth } = usePuterStore();
-    const location = useLocation();
-    const next = location.search.split('next=')[1];
-    const navigate = useNavigate();
+export default function Auth() {
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-purple-50 flex items-center justify-center p-4">
+      <div className="bg-white rounded-2xl shadow-2xl p-8 max-w-md w-full">
+        <div className="text-center mb-8">
+          <div className="w-12 h-12 bg-gradient-to-r from-blue-600 to-purple-600 rounded-lg flex items-center justify-center mx-auto mb-4">
+            <span className="text-white font-bold text-xl">AI</span>
+          </div>
+          <h1 className="text-3xl font-bold text-gray-900">Welcome Back</h1>
+          <p className="text-gray-600 mt-2">Sign in to access your resume analysis</p>
+        </div>
 
-    useEffect(() => {
-        if(auth.isAuthenticated) navigate(next);
-    }, [auth.isAuthenticated, next])
+        <form className="space-y-6">
+          <div>
+            <label className="block text-gray-700 mb-2 font-medium">Email</label>
+            <input type="email" placeholder="you@example.com" className="input-field" />
+          </div>
 
-    return (
-        <main className="bg-[url('/images/bg-auth.svg')] bg-cover min-h-screen flex items-center justify-center">
-            <div className="gradient-border shadow-lg">
-                <section className="flex flex-col gap-8 bg-white rounded-2xl p-10">
-                    <div className="flex flex-col items-center gap-2 text-center">
-                        <h1>Welcome</h1>
-                        <h2>Log In to Continue Your Job Journey</h2>
-                    </div>
-                    <div>
-                        {isLoading ? (
-                            <button className="auth-button animate-pulse">
-                                <p>Signing you in...</p>
-                            </button>
-                        ) : (
-                            <>
-                                {auth.isAuthenticated ? (
-                                    <button className="auth-button" onClick={auth.signOut}>
-                                        <p>Log Out</p>
-                                    </button>
-                                ) : (
-                                    <button className="auth-button" onClick={auth.signIn}>
-                                        <p>Log In</p>
-                                    </button>
-                                )}
-                            </>
-                        )}
-                    </div>
-                </section>
-            </div>
-        </main>
-    )
+          <div>
+            <label className="block text-gray-700 mb-2 font-medium">Password</label>
+            <input type="password" placeholder="••••••••" className="input-field" />
+          </div>
+
+          <button type="submit" className="w-full btn-primary py-3">
+            Sign In
+          </button>
+
+          <div className="text-center">
+            <p className="text-gray-600">
+              Don't have an account?{' '}
+              <Link to="/" className="text-blue-600 font-semibold hover:underline">Get started for free</Link>
+            </p>
+          </div>
+        </form>
+
+        <div className="mt-8 pt-8 border-t border-gray-200">
+          <Link to="/" className="text-gray-600 hover:text-blue-600 transition flex items-center justify-center">
+            <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+            </svg>
+            Back to homepage
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
 }
-
-export default Auth
